@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otváracie hodiny – Autoservis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+    <header><nav id="menu"></nav></header>
+    <main>
+    <h1>Otváracie hodiny</h1>
+    <p>Zákazník sa vie objednať na každú celú hodinu od začiatku po koniec (posledná hodina pred koncom).</p>
+    <p id="sprava"></p>
+
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>Deň</th><th>Otvorené</th><th>Od (hodina)</th><th>Do (hodina)</th><th></th></tr>
+        </thead>
+        <tbody id="hodiny"></tbody>
+    </table></div>
+
+    <h2>Sviatky a voľné dni</h2>
+    <form id="formular">
+        <p><label>Popis <input name="popis" required minlength="2" maxlength="100"></label></p>
+        <p><label>Typ
+            <select name="typ">
+                <option value="raz">Jednorazovo (napr. dovolenka)</option>
+                <option value="rocne">Každý rok v ten istý deň</option>
+                <option value="velkanoc">Pohyblivý – podľa Veľkej noci</option>
+            </select>
+        </label></p>
+        <p id="poleDatum"><label>Dátum <input name="datum" type="date" required></label></p>
+        <p id="polePosun" hidden><label>Posun v dňoch od Veľkonočnej nedele <input name="posun" type="number" min="-70" max="70" disabled></label></p>
+        <button type="submit">Pridať voľný deň</button>
+    </form>
+
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>Najbližší dátum</th><th>Popis</th><th>Opakovanie</th><th></th></tr>
+        </thead>
+        <tbody id="volneDni"></tbody>
+    </table></div>
+
+    </main>
+    <script src="menu.js"></script>
+    <script src="hodiny.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Zjednodusene kresby emblemov. Znacky patria ich vlastnikom. -->
+  <symbol id="bmw" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="30"/>
+    <path d="M50 20V80M20 50H80"/>
+    <path fill="currentColor" stroke="none" d="M50 50V20A30 30 0 0 0 20 50ZM50 50V80A30 30 0 0 0 80 50Z"/>
+  </symbol>
+  <symbol id="audi" viewBox="0 0 100 100">
+    <circle cx="20" cy="50" r="17"/><circle cx="40" cy="50" r="17"/><circle cx="60" cy="50" r="17"/><circle cx="80" cy="50" r="17"/>
+  </symbol>
+  <symbol id="mercedes" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="45"/>
+    <path d="M50 6L55 46L88 72L50 57L12 72L45 46Z"/>
+  </symbol>
+  <symbol id="renault" viewBox="0 0 100 100">
+    <path d="M50 4L76 50L50 96L24 50ZM50 24L64 50L50 76L36 50Z"/>
+  </symbol>
+  <symbol id="volkswagen" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="45"/>
+    <path d="M36 9L50 42L64 9M14 28L35 80L50 52L65 80L86 28"/>
+  </symbol>
+  <symbol id="toyota" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="50" rx="46" ry="32"/><ellipse cx="50" cy="38" rx="32" ry="12"/><ellipse cx="50" cy="50" rx="13" ry="30"/>
+  </symbol>
+  <symbol id="mitsubishi" viewBox="0 0 100 100">
+    <path fill="currentColor" stroke="none" d="M50 6L64 30L50 54L36 30ZM50 54H22L8 78H36ZM50 54H78L92 78H64Z"/>
+  </symbol>
+</svg>

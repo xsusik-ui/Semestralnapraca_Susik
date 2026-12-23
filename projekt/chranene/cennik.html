@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cenník – Autoservis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+    <header><nav id="menu"></nav></header>
+    <main>
+    <h1>Správa cenníka</h1>
+    <p>Upravte riadok a stlačte Uložiť. Služba bez fajky „Ponúkame“ sa zákazníkom nezobrazí, staré objednávky ostanú.</p>
+    <p id="sprava"></p>
+
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>Názov</th><th>Popis</th><th>Cena (€)</th><th>Ponúkame</th><th></th></tr>
+        </thead>
+        <tbody id="sluzby"></tbody>
+    </table></div>
+
+    <h2>Pridať službu</h2>
+    <form id="formular">
+        <p><label>Názov <input name="nazov" required minlength="2" maxlength="100"></label></p>
+        <p><label>Popis <input name="popis" required minlength="2" maxlength="255" size="50"></label></p>
+        <p><label>Cena (€) <input name="cena" type="number" required min="0" max="100000" step="0.01"></label></p>
+        <button type="submit">Pridať</button>
+    </form>
+
+    </main>
+    <script src="menu.js"></script>
+    <script src="cennik.js"></script>
+</body>
+</html>

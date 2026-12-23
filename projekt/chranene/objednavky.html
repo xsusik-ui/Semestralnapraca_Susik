@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moje objednávky – Autoservis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+    <header><nav id="menu"></nav></header>
+    <main>
+
+    <h1>Nová objednávka</h1>
+    <form id="formular">
+        <p><label>Auto <select name="auto_id" id="vyberAuta" required></select></label></p>
+        <fieldset>
+            <legend>Služby</legend>
+            <div id="vyberSluzieb"></div>
+        </fieldset>
+        <p id="odtahInfo" hidden><strong>Odťah:</strong> termín nevyberáte. Do popisu napíšte, kde auto stojí, a svoje telefónne číslo.</p>
+        <p><label>Popis problému<br>
+            <textarea name="popis" required minlength="3" maxlength="500" rows="3" cols="40"></textarea>
+        </label></p>
+        <p id="termin">
+            <label>Dátum <input name="datum" type="date" id="datum" required></label>
+            <label>Čas <select name="cas" id="cas" required><option value="">Najprv vyberte dátum</option></select></label>
+        </p>
+        <p>Spolu: <strong id="spolu">0.00 €</strong></p>
+        <button type="submit">Objednať</button>
+    </form>
+    <p id="sprava"></p>
+
+    <h2>Moje objednávky</h2>
+    <p id="spravaZoznam"></p>
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>Termín</th><th>Auto</th><th>Služby</th><th>Problém</th><th>Stav</th><th>Suma</th><th></th></tr>
+        </thead>
+        <tbody id="objednavky"></tbody>
+    </table></div>
+
+    </main>
+    <script src="menu.js"></script>
+    <script src="objednavky.js"></script>
+</body>
+</html>

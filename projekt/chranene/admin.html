@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrácia – Autoservis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+    <header><nav id="menu"></nav></header>
+    <main>
+    <h1>Kalendár</h1>
+    <p id="prehlad"></p>
+    <div id="kalendar" class="sluzby"></div>
+
+    <h2>Všetky objednávky</h2>
+
+    <form id="filter">
+        <label>ŠPZ <input name="spz" maxlength="12"></label>
+        <label>Stav
+            <select name="stav">
+                <option value="">Všetky</option>
+                <option value="nova">Nová</option>
+                <option value="v_praci">V práci</option>
+                <option value="hotova">Hotová</option>
+                <option value="zrusena">Zrušená</option>
+            </select>
+        </label>
+        <label>Zoradiť podľa
+            <select name="zoradit">
+                <option value="datum">Termín</option>
+                <option value="klient">Klient</option>
+                <option value="suma">Suma</option>
+                <option value="stav">Stav</option>
+            </select>
+        </label>
+        <label>Smer
+            <select name="smer">
+                <option value="DESC">Zostupne</option>
+                <option value="ASC">Vzostupne</option>
+            </select>
+        </label>
+    </form>
+    <p id="sprava"></p>
+
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>Termín</th><th>Klient</th><th>Auto</th><th>Služby</th><th>Problém</th><th>Suma</th><th>Stav</th></tr>
+        </thead>
+        <tbody id="objednavky"></tbody>
+    </table></div>
+
+    <section id="historia" hidden>
+        <h2 id="historiaNazov">História opráv</h2>
+        <div class="tabulka"><table>
+            <thead>
+                <tr><th>Dátum</th><th>Služby</th><th>Problém</th><th>Stav</th><th>Suma</th></tr>
+            </thead>
+            <tbody id="historiaRiadky"></tbody>
+        </table></div>
+    </section>
+
+    <h2>E-maily zákazníkom</h2>
+    <p>Správa vznikne pri každej zmene stavu objednávky.</p>
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>Kedy</th><th>Komu</th><th>Predmet</th><th>Text</th><th>Odoslanie</th></tr>
+        </thead>
+        <tbody id="emaily"></tbody>
+    </table></div>
+
+    </main>
+    <script src="menu.js"></script>
+    <script src="historia.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

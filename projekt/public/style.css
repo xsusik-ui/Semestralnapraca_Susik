@@ -1,0 +1,194 @@
+/* Garazovy styl. Farby su v premennych, tema meni iba ich hodnoty. */
+:root {
+    --pozadie: #121315;
+    --vzor: rgba(255, 255, 255, 0.025);
+    --karta: #1d1f23;
+    --okraj: #34373d;
+    --text: #e8e8e6;
+    --slaby: #9a9ea6;
+    --akcent: #f5a623;
+    --odkaz: #ffbb45;
+    --pole: #141518;
+    color-scheme: dark;
+}
+
+:root[data-tema="svetla"] {
+    --pozadie: #d9dadd;
+    --vzor: rgba(0, 0, 0, 0.035);
+    --karta: #f7f7f5;
+    --okraj: #bfc1c6;
+    --text: #1c1d20;
+    --slaby: #55585f;
+    --odkaz: #8a5200;
+    --pole: #ffffff;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--pozadie);
+    /* sikmy kovovy vzor bez obrazka */
+    background-image:
+        repeating-linear-gradient(45deg, var(--vzor) 0 2px, transparent 2px 14px),
+        repeating-linear-gradient(-45deg, var(--vzor) 0 2px, transparent 2px 14px);
+}
+
+/* Ceruzkovy nacrt BMW vpravo. Obrazok ma biely papier: v tmavej teme
+   ho prevratime (invert) a screen skryje cierne plochy. */
+body::after {
+    content: "";
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(560px, 60vw);
+    aspect-ratio: 498 / 616;
+    background: url("e30.png") center / contain no-repeat;
+    filter: brightness(1.15) contrast(1.5) invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.75;
+    pointer-events: none; /* neprekaza klikaniu */
+    z-index: -1;          /* za obsahom stranky */
+}
+
+/* Vo svetlej teme multiply skryje biely papier */
+:root[data-tema="svetla"] body::after {
+    filter: brightness(1.15) contrast(1.5);
+    mix-blend-mode: multiply;
+}
+
+/* Dazd emblemov vlavo (prvky vytvara menu.js) */
+.dazd {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 35vw);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+.dazd svg {
+    position: absolute;
+    top: -100px;
+    color: var(--text);
+    fill: none;            /* kresby v loga.svg to zdedia */
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.85;
+    animation: pad linear infinite;
+}
+@keyframes pad {
+    to { transform: translateY(calc(100vh + 140px)) rotate(360deg); }
+}
+/* Kto ma v systeme vypnute animacie, vidi emblemy nehybne */
+@media (prefers-reduced-motion: reduce) {
+    .dazd svg { animation: none; top: var(--vyska); }
+}
+
+a { color: var(--odkaz); }
+
+/* Horne menu s vystraznym pasom */
+header {
+    background: #0b0c0d;
+    color: #e8e8e6;
+    border-bottom: 8px solid;
+    border-image: repeating-linear-gradient(135deg, #f5a623 0 14px, #0b0c0d 14px 28px) 8;
+}
+
+nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+nav a { color: #e8e8e6; text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: #f5a623; }
+nav .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 2px; text-transform: uppercase; color: #f5a623; }
+nav .medzera { flex: 1; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+
+h1, h2 { text-transform: uppercase; letter-spacing: 1px; }
+h1 { border-left: 6px solid var(--akcent); padding-left: 12px; }
+
+/* Karty */
+.karta, form, fieldset {
+    background: var(--karta);
+    border: 1px solid var(--okraj);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+fieldset { margin: 0 0 12px; }
+
+.sluzby {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+.sluzby .karta { border-top: 4px solid var(--akcent); }
+.sluzby h3 { margin: 0 0 8px; }
+.sluzby p { margin: 0; color: var(--slaby); }
+.sluzby .cena { margin-top: 12px; font-size: 1.4rem; font-weight: 700; color: var(--odkaz); }
+
+/* Formulare */
+input, select, textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--pole);
+    border: 1px solid var(--okraj);
+    border-radius: 6px;
+    padding: 8px 10px;
+    max-width: 100%;
+}
+input[type="checkbox"] { accent-color: var(--akcent); }
+
+button {
+    font: inherit;
+    font-weight: 700;
+    color: #141414;
+    background: #f5a623;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+/* tlacidlo, ktore vyzera ako odkaz */
+button.odkaz { background: none; color: var(--odkaz); padding: 0; text-align: left; text-decoration: underline; }
+td input[type="number"] { width: 7em; }
+
+:focus-visible { outline: 2px solid var(--akcent); outline-offset: 2px; }
+
+/* Tabulky: na mobile sa daju posuvat do strany */
+.tabulka { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--karta); }
+th, td { padding: 10px; border: 1px solid var(--okraj); text-align: left; vertical-align: top; }
+th { background: #0b0c0d; color: #f5a623; }
+
+/* Farebne stavy objednavok */
+.stav {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #fff;
+}
+.stav-nova    { background: #1d5fbf; }
+.stav-v_praci { background: #8a5200; }
+.stav-hotova  { background: #1f7a38; }
+.stav-zrusena { background: #6b6e75; }

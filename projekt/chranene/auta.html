@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moje autá – Autoservis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+    <header><nav id="menu"></nav></header>
+    <main>
+    <h1>Moje autá</h1>
+
+    <div class="tabulka"><table>
+        <thead>
+            <tr><th>ŠPZ</th><th>Značka</th><th>Model</th><th>Rok</th><th></th></tr>
+        </thead>
+        <tbody id="auta"></tbody>
+    </table></div>
+
+    <section id="historia" hidden>
+        <h2 id="historiaNazov">História opráv</h2>
+        <div class="tabulka"><table>
+            <thead>
+                <tr><th>Dátum</th><th>Služby</th><th>Problém</th><th>Stav</th><th>Suma</th></tr>
+            </thead>
+            <tbody id="historiaRiadky"></tbody>
+        </table></div>
+    </section>
+
+    <h2>Pridať auto</h2>
+    <form id="formular">
+        <p><label>ŠPZ <input name="spz" required maxlength="12" placeholder="BA123AB"></label></p>
+        <p><label>Značka <input name="znacka" required maxlength="50"></label></p>
+        <p><label>Model <input name="model" required maxlength="50"></label></p>
+        <p><label>Rok výroby <input name="rok" type="number" required min="1950" max="2027"></label></p>
+        <button type="submit">Pridať</button>
+    </form>
+    <p id="sprava"></p>
+
+    </main>
+    <script src="menu.js"></script>
+    <script src="historia.js"></script>
+    <script src="auta.js"></script>
+</body>
+</html>
