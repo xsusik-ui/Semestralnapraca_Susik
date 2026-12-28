@@ -70,7 +70,7 @@ vytvorMenu();
 
 // Dazd emblemov na lavom boku (ozdoba, kresby su v loga.svg)
 function dazdLog() {
-    const znacky = ["bmw", "audi", "mercedes", "renault", "volkswagen", "toyota", "mitsubishi"];
+    const znacky = ["bmw", "audi", "mitsubishi", "renault"];
     const SVG = "http://www.w3.org/2000/svg";
     const dazd = document.createElement("div");
     dazd.className = "dazd";

@@ -1,7 +1,0 @@
-{
-    "host": "smtp.example.com",
-    "port": 587,
-    "user": "vas-email@example.com",
-    "pass": "heslo-pre-aplikaciu",
-    "from": "Autoservis <vas-email@example.com>"
-}

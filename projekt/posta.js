@@ -1,6 +1,6 @@
 // E-mail zakaznikovi, ked admin zmeni stav objednavky.
 // Kazda sprava sa zapise do tabulky emaily. Naozaj sa odosle iba vtedy,
-// ked existuje subor mail.json s udajmi postoveho servera (vzor: mail.example.json).
+// ked existuje subor mail.json s udajmi postoveho servera (polia: host, port, user, pass, from).
 const fs = require("fs");
 const path = require("path");
 const nodemailer = require("nodemailer");

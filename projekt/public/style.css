@@ -78,11 +78,7 @@ body::after {
     position: absolute;
     top: -100px;
     color: var(--text);
-    fill: none;            /* kresby v loga.svg to zdedia */
-    stroke: currentColor;
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;    /* ikony v loga.svg to zdedia */
     opacity: 0.85;
     animation: pad linear infinite;
 }
